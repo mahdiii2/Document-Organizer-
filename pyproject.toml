@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-organizer"
+version = "2.0.0"
+description = "Queued AI document processing with FastAPI, Redis, Google Cloud Storage, and Cloud SQL."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [
+  { name = "Document Organizer Team" }
+]
+dependencies = [
+  "fastapi",
+  "google-cloud-documentai",
+  "google-cloud-storage",
+  "cloud-sql-python-connector[pg8000]",
+  "groq",
+  "gunicorn",
+  "openpyxl",
+  "pandas",
+  "psycopg2-binary",
+  "python-docx",
+  "python-dotenv",
+  "python-multipart",
+  "python-pptx",
+  "redis",
+  "requests",
+  "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+]
+
+[project.scripts]
+organizer-api = "organizer_v2.api:main"
+organizer-worker = "organizer_v2.commands.worker:main"
+organizer-process = "organizer_v2.commands.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["organizer_v2*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,13 @@
+.next/
+node_modules/
+.uploads/
+.env*
+!.env.local.example
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+redis-data/
+service-logs/
+.claude/
+*.log

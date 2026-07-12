@@ -1,0 +1,18 @@
+{
+  "name": "document-output-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "tunnel": "cloudflared tunnel --url http://127.0.0.1:8080"
+  },
+  "dependencies": {
+    "localtunnel": "^2.0.2",
+    "lucide-react": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}
